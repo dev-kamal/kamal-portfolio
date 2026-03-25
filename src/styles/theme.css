@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  --accent: hsl(270 75% 60%);
+  --accent-foreground: hsl(0 0% 100%);
+  --background: hsl(0 0% 100%);
+  --border: hsl(240 6% 90%);
+  --foreground: hsl(240 10% 8%);
+  --muted: hsl(240 5% 95%);
+  --muted-foreground: hsl(240 4% 46%);
+  --primary: hsl(165 80% 43%);
+  --primary-foreground: hsl(0 0% 2%);
+  --ring: hsl(165 80% 43%);
+  --shadow-panel: 0 20px 60px hsla(240, 10%, 8%, 0.08);
+  --spotlight-left: hsla(270, 75%, 60%, 0.15);
+  --spotlight-right: hsla(165, 80%, 43%, 0.15);
+  --surface: hsla(0, 0%, 100%, 0.68);
+  --surface-strong: hsla(0, 0%, 100%, 0.86);
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(165, 80%, 43%),
+    hsl(200, 90%, 50%)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    hsl(270, 75%, 60%),
+    hsl(330, 80%, 55%)
+  );
+  --glass-bg: hsla(0, 0%, 100%, 0.6);
+  --glass-border: hsla(0, 0%, 100%, 0.5);
+  --glass-shadow: 0 8px 32px hsla(240, 10%, 8%, 0.06);
+  --glow-primary: 0 0 60px hsla(165, 80%, 43%, 0.15);
+  --glow-accent: 0 0 60px hsla(270, 75%, 60%, 0.15);
+  --nav-shell: hsla(0, 0%, 100%, 0.94);
+  --nav-shell-border: hsla(0, 0%, 100%, 0.82);
+  --nav-shell-shadow: 0 16px 48px hsla(240, 10%, 8%, 0.18);
+}
+
+html[data-theme="midnight"] {
+  color-scheme: dark;
+  --accent: hsl(270 75% 60%);
+  --accent-foreground: hsl(0 0% 100%);
+  --background: hsl(240 15% 5%);
+  --border: hsl(240 8% 14%);
+  --foreground: hsl(0 0% 93%);
+  --muted: hsl(240 10% 14%);
+  --muted-foreground: hsl(240 5% 50%);
+  --primary: hsl(165 80% 43%);
+  --primary-foreground: hsl(0 0% 2%);
+  --ring: hsl(165 80% 43%);
+  --shadow-panel: 0 24px 64px hsla(0, 0%, 0%, 0.36);
+  --spotlight-left: hsla(270, 75%, 60%, 0.1);
+  --spotlight-right: hsla(165, 80%, 43%, 0.12);
+  --surface: hsla(240, 12%, 8%, 0.68);
+  --surface-strong: hsla(240, 12%, 8%, 0.82);
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(165, 80%, 43%),
+    hsl(200, 90%, 50%)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    hsl(270, 75%, 60%),
+    hsl(330, 80%, 55%)
+  );
+  --glass-bg: hsla(240, 12%, 8%, 0.7);
+  --glass-border: hsla(0, 0%, 100%, 0.06);
+  --glass-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.4);
+  --glow-primary: 0 0 80px hsla(165, 80%, 43%, 0.12);
+  --glow-accent: 0 0 80px hsla(270, 75%, 60%, 0.1);
+  --nav-shell: hsla(240, 12%, 8%, 0.96);
+  --nav-shell-border: hsla(0, 0%, 100%, 0.12);
+  --nav-shell-shadow: 0 18px 52px hsla(0, 0%, 0%, 0.58);
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-background: var(--background);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --font-display: var(--font-outfit);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-inter);
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+}
