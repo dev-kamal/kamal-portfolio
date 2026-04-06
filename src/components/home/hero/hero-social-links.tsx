@@ -10,6 +10,7 @@ export function HeroSocialLinks({ items }: HeroSocialLinksProps) {
     <div className="flex items-center justify-center gap-3 md:justify-start">
       {items.map((item) => {
         const isExternal = item.href.startsWith("http");
+        const isMail = item.href.startsWith("mailto:");
 
         return (
           <a
