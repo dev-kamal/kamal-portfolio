@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 import { DesktopNav } from "@/components/home/navigation/desktop-nav";
-import { BrandMark } from "@/components/home/shared/brand-mark";
 import { MobileNav } from "@/components/home/navigation/mobile-nav";
 import ThemeToggle from "@/components/ui/theme-toggle";
 import type { NavItem } from "@/types/portfolio";
+import logoImage from "@/assets/images/logo.png";
 
 type HomeNavigationProps = {
   items: NavItem[];
@@ -50,10 +51,13 @@ export function HomeNavigation({ items, logoLabel }: HomeNavigationProps) {
       }`}
     >
       <a className="group flex items-center gap-3" href="#">
-        <BrandMark className="h-10 w-10" label={logoLabel} />
-        <span className="font-display text-lg font-semibold tracking-tight">
-          {logoLabel}
-        </span>
+        <Image 
+          src={logoImage}
+          alt={logoLabel}
+          width={60}
+          height={60}
+          className="w-16"
+        />
       </a>
 
       <div className="flex items-center gap-3">

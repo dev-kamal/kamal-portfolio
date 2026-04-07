@@ -1,10 +1,11 @@
 import { ArrowUp } from "lucide-react";
+import Image from "next/image";
 
-import { BrandMark } from "@/components/home/shared/brand-mark";
 import { AppIcon } from "@/components/home/shared/app-icon";
 import { PageShell } from "@/components/layout/page-shell";
 import { siteConfig } from "@/lib/site";
 import type { FooterContent } from "@/types/portfolio";
+import logoImage from "@/assets/images/logo.png";
 
 type HomeFooterProps = {
   footer: FooterContent;
@@ -18,12 +19,13 @@ export function HomeFooter({ footer }: HomeFooterProps) {
       <PageShell>
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-3">
-            <BrandMark
-              className="h-8 w-8 rounded-lg"
-              label={logoLabel}
-              textClassName="text-sm"
+            <Image 
+              src={logoImage}
+              alt={logoLabel}
+              width={60}
+              height={60}
+              className="w-16"
             />
-            <span className="font-display text-sm font-semibold">{logoLabel}</span>
           </div>
 
           <p className="text-muted-foreground text-center text-xs">
