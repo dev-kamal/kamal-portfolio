@@ -4,6 +4,7 @@ import {
   contactSubmissionSchema,
   sanitizeContactSubmission,
 } from "@/lib/contact";
+import { sendContactEmail } from "@/lib/email";
 import type { ContactApiResponse } from "@/types/contact";
 
 export async function POST(request: Request) {
@@ -28,7 +29,8 @@ export async function POST(request: Request) {
 
     const sanitized = sanitizeContactSubmission(parsed.data);
 
-    console.info("contact-submission", sanitized);
+    // Send email
+    await sendContactEmail(sanitized);
 
     const body: ContactApiResponse = {
       message: "Thanks for reaching out. Your message has been received.",

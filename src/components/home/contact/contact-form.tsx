@@ -8,36 +8,25 @@ import { Button } from "@/components/ui/button";
 import { ContactField } from "./contact-field";
 
 export function ContactForm() {
-  const { errors, message, status, submit, updateValue, values } =
-    useContactForm();
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    await submit();
-  };
+  const { errors, handleSubmit, message, register, status } = useContactForm();
 
   return (
     <form
-      className="glass-card rounded-[1.5rem] p-6 md:p-8"
+      className="glass-card rounded-3xl p-6 md:p-8"
       onSubmit={handleSubmit}
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <ContactField
           error={errors.name}
           label="Name"
-          onChange={(event) => updateValue("name", event.target.value)}
           placeholder="John Doe"
-          required
-          value={values.name}
+          {...register("name")}
         />
         <ContactField
           error={errors.email}
           label="Email"
-          onChange={(event) => updateValue("email", event.target.value)}
           placeholder="john@example.com"
-          required
-          type="email"
-          value={values.email}
+          {...register("email")}
         />
       </div>
 
@@ -46,11 +35,9 @@ export function ContactForm() {
           as="textarea"
           error={errors.message}
           label="Message"
-          onChange={(event) => updateValue("message", event.target.value)}
           placeholder="Tell me about your project..."
-          required
           rows={6}
-          value={values.message}
+          {...register("message")}
         />
       </div>
 

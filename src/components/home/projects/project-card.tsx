@@ -1,4 +1,5 @@
 import { ArrowUpRight, Github } from "lucide-react";
+import Image from "next/image";
 
 import { Card } from "@/components/ui/card";
 import type { Project } from "@/types/portfolio";
@@ -13,9 +14,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div
         className={`relative flex h-40 items-center justify-center bg-gradient-to-br ${project.accent}`}
       >
-        <span className="text-display text-foreground/10 text-6xl">
-          {project.number}
-        </span>
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover"
+          />
+        ) : (
+          <span className="text-display text-foreground/10 text-6xl">
+            {project.number}
+          </span>
+        )}
         <div className="bg-background/70 absolute inset-0 flex items-center justify-center gap-3 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
           <a
             className="glass-card flex h-10 w-10 items-center justify-center rounded-xl"

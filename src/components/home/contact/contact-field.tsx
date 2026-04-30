@@ -27,7 +27,7 @@ export function ContactField(props: ContactFieldProps) {
           {...fieldProps}
           className={`${baseClass} resize-none ${className ?? ""}`}
         />
-        {error ? <p className="mt-2 text-xs text-rose-500">{error}</p> : null}
+        {error ? <p className="mt-1 text-xs text-rose-500">{error}</p> : null}
       </div>
     );
   }

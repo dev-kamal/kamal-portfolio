@@ -4,6 +4,10 @@ import { cache } from "react";
 
 import { env } from "@/lib/env";
 import type { PortfolioSnapshot } from "@/types/portfolio";
+import outlook from "@/assets/images/outlook.png";
+import memoryGame from "@/assets/images/memoryGame.png";
+import spongein from "@/assets/images/spongein.png"
+import assetSnap from "@/assets/images/asset-snap.png"
 
 export const getPortfolioSnapshot = cache(
   async (): Promise<PortfolioSnapshot> => {
@@ -140,7 +144,7 @@ export const getPortfolioSnapshot = cache(
             organization: "B. H. Gardi College, Rajkot",
             period: "2017 - 2020",
             tags: ["Algorithms", "Software Engineering", "Web Development"],
-            title: "B.Tech. in Computer Science",
+            title: "B.E in Computer Science",
             type: "education",
           },
         ],
@@ -233,45 +237,45 @@ export const getPortfolioSnapshot = cache(
             accent: "from-amber-400 via-orange-400 to-red-400",
             category: "Frontend",
             description:
-              "Marketing site system built for speed, experimentation, and strong organic search performance.",
-            githubUrl: "https://github.com",
-            liveUrl: "https://example.com",
-            number: "03",
-            tags: ["Next.js", "SEO", "Motion", "Design System"],
-            title: "Launch Campaign Engine",
+              "Developed a Next.js-based LMS platform for the African market that enables seamless interaction between students, parents, and schools. The platform includes features such as course discovery, enrollment, progress tracking, quizzes, and badge-based rewards. It integrates secure payment systems and DRM-protected video delivery, while also improving SEO and overall user engagement through a scalable and user-friendly architecture.",
+              liveUrl: "https://www.spongein.com/",
+              number: "03",
+              tags: ["Next.js", "SEO", "Design System", "DRM"],
+              title: "Spongein",
+              image: spongein
           },
           {
             accent: "from-emerald-400 via-teal-400 to-cyan-500",
             category: "Tools",
             description:
-              "Internal operations suite for approvals, dashboards, and team reporting with a flexible component library.",
-            githubUrl: "https://github.com",
-            liveUrl: "https://example.com",
+              "Developed an Outlook add-in that enables employees to quickly report phishing emails with a single click. The tool integrates into Outlook, allowing easy flagging of suspicious messages while helping the organization track, monitor, and respond to phishing threats efficiently.",
             number: "04",
-            tags: ["Node.js", "TypeScript", "Prisma"],
-            title: "Operations Workspace",
+            tags: ["JavaScript", "React", "Webpack"],
+            title: "Outlook Extension",
+            image: outlook
           },
           {
             accent: "from-violet-400 via-purple-400 to-fuchsia-500",
             category: "Frontend",
             description:
-              "Interactive product showcase with structured storytelling, animated transitions, and modular content blocks.",
-            githubUrl: "https://github.com",
-            liveUrl: "https://example.com",
+              "Developed a UK-hosted, AI-first solution for asset capture, tracking, and management used by mechanical, electrical, and fabric teams. The platform features smart image recognition for automated asset capture, offline-first mobile functionality for uninterrupted usage in low-connectivity environments, and edge processing pipelines to enhance data accuracy. It integrates with CAFM/CMMS systems via APIs and includes smart budgeting tools, streamlining asset workflows and improving overall operational efficiency.",
+            liveUrl: "https://www.assetsnap.co.uk/",
             number: "05",
-            tags: ["React", "Framer Motion", "CMS"],
-            title: "Experience Landing System",
+            tags: ["React", "Ai-powered", "Offline-first"],
+            title: "Asset snap",
+            image: assetSnap
           },
           {
             accent: "from-sky-400 via-blue-400 to-indigo-500",
             category: "Tools",
             description:
-              "Developer portal for release tracking, changelog publishing, and environment-aware deployment tooling.",
+              "Developed an interactive memory game designed to improve cognitive sharpness through engaging pattern recognition and recall challenges. The experience focuses on smooth gameplay, responsive design, and progressively increasing difficulty to keep users mentally stimulated.",
             githubUrl: "https://github.com",
             liveUrl: "https://example.com",
             number: "06",
-            tags: ["Next.js", "tRPC", "Postgres"],
-            title: "Release Control Hub",
+            tags: ["react", "tailwindcss", "vite"],
+            title: "Memory Game",
+            image: memoryGame
           },
         ],
         title:

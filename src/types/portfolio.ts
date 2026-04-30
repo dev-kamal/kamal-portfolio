@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export type IconName =
   | "briefcase"
   | "clock"
@@ -80,11 +82,12 @@ export type Project = {
   accent: string;
   category: string;
   description: string;
-  githubUrl: string;
-  liveUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   number: string;
   tags: string[];
   title: string;
+  image?: string | StaticImageData;
 };
 
 export type TimelineItem = {

@@ -1,64 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import { contactSubmissionSchema } from "@/lib/contact";
 import type {
   ContactApiResponse,
-  ContactFieldErrors,
   ContactSubmission,
 } from "@/types/contact";
 
-const initialValues: ContactSubmission = { email: "", message: "", name: "" };
-
 export function useContactForm() {
-  const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<
     "error" | "idle" | "submitting" | "success"
   >("idle");
-  const [values, setValues] = useState<ContactSubmission>(initialValues);
 
-  const updateValue = (field: keyof ContactSubmission, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
-  };
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+    setError,
+  } = useForm<ContactSubmission>({
+    resolver: zodResolver(contactSubmissionSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+  });
 
-  const submit = async () => {
-    const parsed = contactSubmissionSchema.safeParse(values);
+  // Auto-hide success and error messages after 5 seconds
+  useEffect(() => {
+    if ((status === "success" || status === "error") && message) {
+      const timer = setTimeout(() => {
+        setMessage("");
+        setStatus("idle");
+      }, 5000);
 
-    if (!parsed.success) {
-      const fieldErrors = parsed.error.flatten().fieldErrors;
-      setErrors({
-        email: fieldErrors.email?.[0],
-        message: fieldErrors.message?.[0],
-        name: fieldErrors.name?.[0],
-      });
-      setMessage("Please fix the highlighted fields and try again.");
-      setStatus("error");
-      return;
+      return () => clearTimeout(timer);
     }
+  }, [status, message]);
 
+  const onSubmit = async (data: ContactSubmission) => {
     setStatus("submitting");
     setMessage("");
 
     try {
       const response = await fetch("/api/contact", {
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify(data),
         headers: { "Content-Type": "application/json" },
         method: "POST",
       });
       const result = (await response.json()) as ContactApiResponse;
 
       if (!response.ok) {
-        setErrors(result.errors ?? {});
+        if (result.errors) {
+          Object.entries(result.errors).forEach(([field, error]) => {
+            setError(field as keyof ContactSubmission, {
+              type: "server",
+              message: error,
+            });
+          });
+        }
         setMessage(result.message);
         setStatus("error");
         return;
       }
 
-      setValues(initialValues);
-      setErrors({});
+      reset();
       setMessage(result.message);
       setStatus("success");
     } catch {
@@ -67,5 +78,15 @@ export function useContactForm() {
     }
   };
 
-  return { errors, message, status, submit, updateValue, values };
+  return {
+    register,
+    handleSubmit: handleSubmit(onSubmit),
+    errors: {
+      name: errors.name?.message,
+      email: errors.email?.message,
+      message: errors.message?.message,
+    },
+    message,
+    status,
+  };
 }
